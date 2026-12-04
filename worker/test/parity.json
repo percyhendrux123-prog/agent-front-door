@@ -59,7 +59,7 @@
   "q": "linkedin",
   "clean": "linkedin",
   "floor": null,
-  "id": "f12",
+  "id": "f14",
   "score": 1.0
  },
  {
@@ -73,14 +73,14 @@
   "q": "how much does it cost",
   "clean": "how much does it cost",
   "floor": "price",
-  "id": "f10",
+  "id": "f12",
   "score": 1.0
  },
  {
   "q": "What are your prices?",
   "clean": "What are your prices?",
   "floor": "price",
-  "id": "f10",
+  "id": "f12",
   "score": 1.0
  },
  {

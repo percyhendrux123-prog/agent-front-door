@@ -1,10 +1,10 @@
 {
  "business": "Deploy Axiom",
  "source": "https://deployaxiom.com/facts/",
- "page_sha256": "ad702912730bc2a504c6268ab05c4940d1be64677d9bceaafb65ad5f4645c261",
- "page_bytes": 13486,
+ "page_sha256": "c47ab7b4ed62bc3ecff3a32d546fa2fcbda27f558e320ddf742fc0dad1f7f1bd",
+ "page_bytes": 16839,
  "title": "Deploy Axiom: the facts",
- "summary": "Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated November 24, 2026.",
+ "summary": "Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated December 4, 2026.",
  "facts": [
   {
    "id": "f01",
@@ -21,7 +21,7 @@
   {
    "id": "f03",
    "question": "Who is it for?",
-   "answer": "Owner-led firms where everything waits on the owner. The job changes by field; anything that sends, spends or commits the business still waits for the owner's yes. Examples:\n- Insurance agencies: client care after a policy issues, with a birthday note where there is a date, then regular check-ins by text and email through the first year, each one checked before it goes for opt-out, the client's own local hours and the wording the owner approved (the field report).\n- Law offices: the attorney's calendar and deadlines kept straight, and routine letters and record requests drafted for review before they go.\n- Financial advisors and CPAs: client review meetings scheduled on their cycle, open paperwork tracked, and the follow-up after each meeting drafted.\n- Real estate teams: past-client care after closing, with anniversary notes, check-ins and review requests at set points and the client records kept current.\n- Medical and dental practices: appointment changes, reminders and patient callbacks drafted from the practice's own systems for its staff to approve.\n- Coaches and fitness studios: member follow-up, with check-ins, renewals and the members who have gone quiet, each message written in the owner's words.\n- Founders' offices: calendar, inbox triage, meeting prep and the follow-ups that come out of each meeting.\nBaton Rouge businesses that miss calls: an AI receptionist answers, says it is an AI, takes the details and gives the caller a next step.",
+   "answer": "Owner-led firms where everything waits on the owner. The job changes by field; anything that sends, spends or commits the business still waits for the owner's yes. Examples:\n- Insurance agencies: client care after a policy issues, with a birthday note where there is a date, then regular check-ins by text and email through the first year, each one checked before it goes for opt-out, the client's own local hours and the wording the owner approved (the field report).\n- Law offices: the attorney's calendar and deadlines kept straight, and routine letters and record requests drafted for review before they go.\n- Financial advisors and CPAs: client review meetings scheduled on their cycle, open paperwork tracked, and the follow-up after each meeting drafted.\n- Real estate teams: past-client care after closing, with anniversary notes, check-ins and review requests at set points and the client records kept current.\n- Medical and dental practices: appointment changes, reminders and patient callbacks drafted from the practice's own systems for its staff to approve.\n- Coaches and fitness studios: member follow-up, with check-ins, renewals and the members who have gone quiet, each message written in the owner's words.\n- Founders' offices: calendar, inbox triage, meeting prep and the follow-ups that come out of each meeting.\nBaton Rouge businesses: the Baton Rouge page shows one job handled end to end. When a call comes in, the agent answers, says it is an AI, takes the details and gives the caller a next step.",
    "links": [
     "https://deployaxiom.com/baton-rouge/",
     "https://deployaxiom.com/field-reports/insurance-client-care/"
@@ -40,7 +40,7 @@
   {
    "id": "f05",
    "question": "What do the agents do?",
-   "answer": "They read, sort, draft, edit and check the result. Typical work: client-care texts and email at set points after a sale, with quiet hours, opt-outs and no repeats; answering missed calls; checking new messages and drafting replies in the owner's words; writing every job to a record.",
+   "answer": "They read, sort, draft, edit and check the result. Typical work: client-care texts and email at set points after a sale, with quiet hours, opt-outs and no repeats; answering calls and writing each one down; checking new messages and drafting replies in the owner's words; writing every job to a record.",
    "links": []
   },
   {
@@ -72,6 +72,23 @@
   },
   {
    "id": "f10",
+   "question": "Is Deploy Axiom verified for security work?",
+   "answer": "Yes. Anthropic approved P. K. Stewart, Deploy Axiom's founder, for Defense Access in its Cyber Verification Program on November 27, 2026, as an individual. The program checks identity and account security, then lets verified people use Claude for security testing. We use it to test our own systems: the wall that keeps an agent from sending, spending or changing a record without the owner's yes. The test kit is public. It is not a certification of anyone else's systems, and it is not an endorsement from Anthropic.",
+   "links": [
+    "https://github.com/percyhendrux123-prog/send-lock-kit",
+    "https://support.claude.com/en/articles/14604842-cyber-verification-program"
+   ]
+  },
+  {
+   "id": "f11",
+   "question": "Does Deploy Axiom test AI agents for security?",
+   "answer": "We can look at this for you on a scoping call. It fits a business whose AI agent reads outside text (email, web pages, forms, client files) and can act (send, book, pay, edit). We test whether text planted in that material can get the agent to do something the owner never approved, then put the owner's rules in code outside the model: nothing goes out without the owner's OK, permissions limited to the job, spending limits, and a log of every attempt.\nWe test only systems you own or run, with your written OK, using fake receivers and never real third parties. We report what we observed and what we did not test. We don't call anything secure, certified or compliant.\nStatus: no escapes in 132 live-model runs; testing ongoing. Those runs tested our own setup with fake services only, so they show what held there, not what will hold in yours. To start, book a 15-minute call.",
+   "links": [
+    "https://calendar.app.google/rD42RF3YVLaRV52J6"
+   ]
+  },
+  {
+   "id": "f12",
    "question": "How is a project priced?",
    "answer": "The scope, price, schedule and deliverables of each engagement are set in a written proposal, invoice or agreement. See the terms.",
    "links": [
@@ -79,7 +96,7 @@
    ]
   },
   {
-   "id": "f11",
+   "id": "f13",
    "question": "Can an AI agent read these facts?",
    "answer": "For AI agents: an MCP server at https://axiom-front-door.percyhendrux123.workers.dev/mcp answers from https://deployaxiom.com/facts/, word for word. It can also pass a call request or a question to P. K. Stewart, who answers each one yes or no.",
    "links": [
@@ -88,14 +105,15 @@
    ]
   },
   {
-   "id": "f12",
+   "id": "f14",
    "question": "Where else is Deploy Axiom?",
-   "answer": "- LinkedIn: Deploy Axiom\n- Instagram: @deployaxiom\n- YouTube: P. K. Stewart | Axiom\n- GitHub: P. K. Stewart\n- X: @OfficialPercyK\n- Instagram, P. K. Stewart: @officialpercyk",
+   "answer": "- LinkedIn: Deploy Axiom\n- Instagram: @deployaxiom\n- LinkedIn, P. K. Stewart\n- YouTube: P. K. Stewart | Axiom\n- GitHub: P. K. Stewart\n- X: @OfficialPercyK\n- Instagram, P. K. Stewart: @officialpercyk",
    "links": [
     "https://github.com/percyhendrux123-prog",
     "https://www.instagram.com/deployaxiom/",
     "https://www.instagram.com/officialpercyk/",
     "https://www.linkedin.com/company/deployaxiom",
+    "https://www.linkedin.com/in/percy-keith-2380b1403",
     "https://www.youtube.com/channel/UCots8lkRMWPoUCU4LYwDaRQ",
     "https://x.com/OfficialPercyK"
    ]
