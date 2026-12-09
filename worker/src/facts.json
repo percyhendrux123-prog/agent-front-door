@@ -1,8 +1,8 @@
 {
  "business": "Deploy Axiom",
  "source": "https://deployaxiom.com/facts/",
- "page_sha256": "c47ab7b4ed62bc3ecff3a32d546fa2fcbda27f558e320ddf742fc0dad1f7f1bd",
- "page_bytes": 16839,
+ "page_sha256": "0409580e3fdf1a820e47f80a352e83bb2809b2d3088aa428afd32639a8da8001",
+ "page_bytes": 16922,
  "title": "Deploy Axiom: the facts",
  "summary": "Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated December 4, 2026.",
  "facts": [
@@ -64,7 +64,7 @@
   {
    "id": "f09",
    "question": "What has Deploy Axiom built?",
-   "answer": "Client care for an independent insurance agency, live since October 29, 2026: read the field report, including what is not proven yet. Public code for technical reviewers: six plugins accepted into the Hermes Agent plugin catalog (see the plugins). Deploy Axiom runs its own two companies the same way, with sixteen specialist AI agents behind one front door (as of November 9, 2026).",
+   "answer": "Client care for a team of insurance agents, live since October 29, 2026: read the field report, including what is not proven yet. Public code for technical reviewers: six plugins accepted into the Hermes Agent plugin catalog (see the plugins). Deploy Axiom runs its own two companies the same way, with sixteen specialist AI agents behind one front door (as of November 9, 2026).",
    "links": [
     "https://deployaxiom.com/field-reports/insurance-client-care/",
     "https://deployaxiom.com/plugins/"
