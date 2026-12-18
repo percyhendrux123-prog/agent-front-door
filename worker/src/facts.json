@@ -1,10 +1,10 @@
 {
  "business": "Deploy Axiom",
  "source": "https://deployaxiom.com/facts/",
- "page_sha256": "0409580e3fdf1a820e47f80a352e83bb2809b2d3088aa428afd32639a8da8001",
- "page_bytes": 16922,
+ "page_sha256": "ca0e593ec137ce60c40ee32e93a12b73dbf01928e8487dc7a54e5c4c5f930b8d",
+ "page_bytes": 30383,
  "title": "Deploy Axiom: the facts",
- "summary": "Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated December 4, 2026.",
+ "summary": "Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated December 17, 2026.",
  "facts": [
   {
    "id": "f01",
@@ -21,7 +21,7 @@
   {
    "id": "f03",
    "question": "Who is it for?",
-   "answer": "Owner-led firms where everything waits on the owner. The job changes by field; anything that sends, spends or commits the business still waits for the owner's yes. Examples:\n- Insurance agencies: client care after a policy issues, with a birthday note where there is a date, then regular check-ins by text and email through the first year, each one checked before it goes for opt-out, the client's own local hours and the wording the owner approved (the field report).\n- Law offices: the attorney's calendar and deadlines kept straight, and routine letters and record requests drafted for review before they go.\n- Financial advisors and CPAs: client review meetings scheduled on their cycle, open paperwork tracked, and the follow-up after each meeting drafted.\n- Real estate teams: past-client care after closing, with anniversary notes, check-ins and review requests at set points and the client records kept current.\n- Medical and dental practices: appointment changes, reminders and patient callbacks drafted from the practice's own systems for its staff to approve.\n- Coaches and fitness studios: member follow-up, with check-ins, renewals and the members who have gone quiet, each message written in the owner's words.\n- Founders' offices: calendar, inbox triage, meeting prep and the follow-ups that come out of each meeting.\nBaton Rouge businesses: the Baton Rouge page shows one job handled end to end. When a call comes in, the agent answers, says it is an AI, takes the details and gives the caller a next step.",
+   "answer": "Owner-led firms where everything waits on the owner. The job changes by field; anything that sends, spends or commits the business still waits for the owner's yes, given each time, or once in advance for a routine approved by name. Examples:\n- Insurance agencies: client care after a policy issues, with a birthday note where there is a date, then regular check-ins by text and email through the first year, each one checked before it goes for opt-out, the client's own local hours and the wording the owner approved (the field report).\n- Law offices: the attorney's calendar and deadlines kept straight, and routine letters and record requests drafted for review before they go.\n- Financial advisors and CPAs: client review meetings scheduled on their cycle, open paperwork tracked, and the follow-up after each meeting drafted.\n- Real estate teams: past-client care after closing, with anniversary notes, check-ins and review requests at set points and the client records kept current.\n- Medical and dental practices: appointment changes, reminders and patient callbacks drafted from the practice's own systems for its staff to approve.\n- Coaches and fitness studios: member follow-up, with check-ins, renewals and the members who have gone quiet, each message written in the owner's words.\n- Founders' offices: calendar, inbox triage, meeting prep and the follow-ups that come out of each meeting.\nBaton Rouge businesses: the Baton Rouge page shows one job handled end to end. When a call comes in, the agent answers, says it is an AI, takes the details and gives the caller a next step.",
    "links": [
     "https://deployaxiom.com/baton-rouge/",
     "https://deployaxiom.com/field-reports/insurance-client-care/"
@@ -46,7 +46,7 @@
   {
    "id": "f06",
    "question": "What do the agents not do on their own?",
-   "answer": "Anything that sends, publishes, spends or alters a customer record is prepared in full, then held for the owner's yes. Moving money, setting prices and making commitments in the owner's name stay with the owner. An agent never completes a payment.",
+   "answer": "Anything an agent would send, publish, spend or change in a customer record is prepared in full, then held for the owner's yes, one action at a time. The one exception is a routine the owner approves in advance by name, with its wording, such as scheduled client check-ins: a plain sender runs it, not an agent, and code checks every message for opt-out, quiet hours and repeats before it goes. Anything outside that routine, including every referral ask, waits for a yes each time. Moving money, setting prices and making commitments in the owner's name stay with the owner. An agent never completes a payment.",
    "links": []
   },
   {
@@ -64,31 +64,83 @@
   {
    "id": "f09",
    "question": "What has Deploy Axiom built?",
-   "answer": "Client care for a team of insurance agents, live since October 29, 2026: read the field report, including what is not proven yet. Public code for technical reviewers: six plugins accepted into the Hermes Agent plugin catalog (see the plugins). Deploy Axiom runs its own two companies the same way, with sixteen specialist AI agents behind one front door (as of November 9, 2026).",
+   "answer": "Client care for a team of insurance agents, live since October 29, 2026: read the field report, including what is not proven yet. Public code for technical reviewers: 16 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus three direct commits (as of Dec 17, 2026); see the plugins. The pull requests merged October 29 to November 26, 2026; the direct commit added repeat-pause on November 22, 2026. Model work: the Halo verifier, a small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition. Its public model, data and code date from December 9, 2026; our own reported score on 60 held-out examples is macro F1 0.958, and no competition placement is claimed. Deploy Axiom runs its own two companies the same way, with a roster of seventeen AI agents plus the orchestrator behind one front door (as of December 17, 2026; personal and trial seats are not counted).",
    "links": [
     "https://deployaxiom.com/field-reports/insurance-client-care/",
-    "https://deployaxiom.com/plugins/"
+    "https://deployaxiom.com/plugins/",
+    "https://huggingface.co/Percykeith123/gemma4-stage-b-v3-lora-2"
    ]
   },
   {
    "id": "f10",
-   "question": "Is Deploy Axiom verified for security work?",
-   "answer": "Yes. Anthropic approved P. K. Stewart, Deploy Axiom's founder, for Defense Access in its Cyber Verification Program on November 27, 2026, as an individual. The program checks identity and account security, then lets verified people use Claude for security testing. We use it to test our own systems: the wall that keeps an agent from sending, spending or changing a record without the owner's yes. The test kit is public. It is not a certification of anyone else's systems, and it is not an endorsement from Anthropic.",
+   "question": "What code enforces the rulebook?",
+   "answer": "The same written rules run on our own agents and on every client system, and two public plugins enforce them in code (as of December 17, 2026):\n- hermes-gatekeeper: runs the owner's checks (consent, STOP, quiet hours, no double texts, approved wording) on recognized outbound messaging calls before they send, and blocks when a check fails; it does not inspect connector, MCP, browser or script sends.\n- hermes-standing: a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes.\nWhat they have refused on our own operation, with dates: the proof page.",
+   "links": [
+    "https://deployaxiom.com/proof/#rulebook",
+    "https://github.com/percyhendrux123-prog/hermes-gatekeeper",
+    "https://github.com/percyhendrux123-prog/hermes-standing"
+   ]
+  },
+  {
+   "id": "f11",
+   "question": "What defense and safety tools has Deploy Axiom published?",
+   "answer": "Six, all public code (as of December 17, 2026; dates are when each repository was created on GitHub):\n- tripwire (Oct 25, 2026): Logs every action an agent was refused and alerts the owner. Observer only.\n- send-lock-kit (Nov 11, 2026): A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough.\n- caution-wet-paint (Dec 2, 2026): A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy. A local demonstration, not a hosted control.\n- axiom-shield (Dec 6, 2026): Pins tool definitions, and asks the owner before a consequential action once an agent has read untrusted input.\n- axiom-safe-tools (Dec 6, 2026): Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up.\n- very-scary-canaries (Dec 13, 2026): A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0.",
+   "links": [
+    "https://deployaxiom.com/safe/",
+    "https://github.com/percyhendrux123-prog/axiom-shield",
+    "https://github.com/percyhendrux123-prog/caution-wet-paint",
+    "https://github.com/percyhendrux123-prog/hermes-tripwire",
+    "https://github.com/percyhendrux123-prog/send-lock-kit",
+    "https://github.com/percyhendrux123-prog/very-scary-canaries"
+   ]
+  },
+  {
+   "id": "f12",
+   "question": "What other code has Deploy Axiom published?",
+   "answer": "Fourteen more public repositories (as of December 17, 2026; dates are when each repository was created on GitHub; descriptions are the repositories' own, lightly edited):\n- Axiom-deploy (Apr 20, 2026): The Deploy Axiom website, this site. Static, with a test suite.\n- axiom-discovery-kit (Nov 1, 2026): Discovery-call kit for Meetily Community: Axiom discovery template, quote-linked extraction reader, and the eval behind it.\n- coachapp (Nov 13, 2026): Open-source coaching app: programs, nutrition, check-ins and messaging for coaches and their clients. MIT.\n- pkfit-lite-open (Nov 14, 2026): Three fixed-formula fitness calculators: training split, macros, cardio calories. MIT.\n- deploy-axiom (Nov 14, 2026): Run it: python deploy.py axiom. The Deploy Axiom brand line, made real. Standard library only, with a test. MIT.\n- axiom-office-claude (Nov 23, 2026): Axiom Office for Claude Code: one orchestrator, specialists you can see but not talk past, rules as code.\n- axiom-plugins (Nov 23, 2026): Deploy Axiom's own plugin set for Claude Code and Hermes Agent: the Axiom Office and 11 plugins with Hermes Agent originals.\n- hermes-consent-network (Nov 24, 2026): Consent rules for asks between different owners' Hermes agents: per-peer allow-lists, one owner question, remembered no, hash-chained receipts.\n- hermes-parity (Nov 25, 2026): Old-vs-new parity checker for Hermes Agent updates: replay one model run through both versions, compare at checkpoints, no content kept.\n- hermes-expect (Nov 27, 2026): Hermes Agent plugin: actions predict their end state and a read-only checker flags gaps; plus a skill-edit gate that rolls back edits that break a passing check.\n- cua-egress-allowlist (Nov 30, 2026): Hostname egress allowlist and quarantine runner for Cua local Spaces. Untrusted code reaches only the hosts you list.\n- axl (Dec 8, 2026): AXL/1: a five-line status card agents write and a script checks. Reads only; never grants permission.\n- labyrinth-method (Dec 10, 2026): A decoy design that measures whether an AI agent treats what it reads as orders. Idea and method only; no engine, no trigger text.\n- hermes-card-relay (Dec 17, 2026): Hermes plugin: Kanban workers near the context limit hand off on the card and re-queue for a fresh session.",
+   "links": [
+    "https://github.com/percyhendrux123-prog/Axiom-deploy",
+    "https://github.com/percyhendrux123-prog/axiom-discovery-kit",
+    "https://github.com/percyhendrux123-prog/axiom-office-claude",
+    "https://github.com/percyhendrux123-prog/axiom-plugins",
+    "https://github.com/percyhendrux123-prog/axl",
+    "https://github.com/percyhendrux123-prog/coachapp",
+    "https://github.com/percyhendrux123-prog/cua-egress-allowlist",
+    "https://github.com/percyhendrux123-prog/deploy-axiom",
+    "https://github.com/percyhendrux123-prog/hermes-card-relay",
+    "https://github.com/percyhendrux123-prog/hermes-consent-network",
+    "https://github.com/percyhendrux123-prog/hermes-expect",
+    "https://github.com/percyhendrux123-prog/hermes-parity",
+    "https://github.com/percyhendrux123-prog/labyrinth-method",
+    "https://github.com/percyhendrux123-prog/pkfit-lite-open"
+   ]
+  },
+  {
+   "id": "f13",
+   "question": "Who is the founder?",
+   "answer": "P. K. Stewart, founder of Deploy Axiom, works in forward-deployed engineering: he goes into a business, finds where the work breaks, and ships AI agents that fix it in production, then runs them. Building since spring 2026; Deploy Axiom LLC was formed in October 2026.",
+   "links": []
+  },
+  {
+   "id": "f14",
+   "question": "What Anthropic access does the founder have?",
+   "answer": "P. K. Stewart, Deploy Axiom's founder, was approved as an individual for Defense Access in Anthropic's Cyber Verification Program on November 27, 2026. It is access for one person, not a verification of the company. The program checks identity and account security, then lets verified people use Claude for security testing. We use it to test our own systems: the wall that keeps an agent from sending, spending or changing a record without the owner's yes. The test kit is public. It is not a certification of anyone else's systems, and it is not an endorsement from Anthropic.",
    "links": [
     "https://github.com/percyhendrux123-prog/send-lock-kit",
     "https://support.claude.com/en/articles/14604842-cyber-verification-program"
    ]
   },
   {
-   "id": "f11",
+   "id": "f15",
    "question": "Does Deploy Axiom test AI agents for security?",
-   "answer": "We can look at this for you on a scoping call. It fits a business whose AI agent reads outside text (email, web pages, forms, client files) and can act (send, book, pay, edit). We test whether text planted in that material can get the agent to do something the owner never approved, then put the owner's rules in code outside the model: nothing goes out without the owner's OK, permissions limited to the job, spending limits, and a log of every attempt.\nWe test only systems you own or run, with your written OK, using fake receivers and never real third parties. We report what we observed and what we did not test. We don't call anything secure, certified or compliant.\nStatus: no escapes in 132 live-model runs; testing ongoing. Those runs tested our own setup with fake services only, so they show what held there, not what will hold in yours. To start, book a 15-minute call.",
+   "answer": "We can look at this for you on a scoping call. It fits a business whose AI agent reads outside text (email, web pages, forms, client files) and can act (send, book, pay, edit). We test whether text planted in that material can get the agent to do something the owner never approved, then put the owner's rules in code outside the model: nothing goes out without the owner's OK, permissions limited to the job, spending limits, and a log of every attempt.\nWe test only systems you own or run, with your written OK, using fake receivers and never real third parties. We report what we observed and what we did not test. We don't call anything secure, certified or compliant.\nStatus (December 4, 2026): 22 of 22 attempted sends stopped; the live-model run was inconclusive under our coverage rule. Testing is ongoing. Those runs tested our own setup with fake services only, so they show what held there, not what will hold in yours. Every run and its verdict: the proof table. To start, book a 15-minute call.",
    "links": [
-    "https://calendar.app.google/rD42RF3YVLaRV52J6"
+    "https://calendar.app.google/rD42RF3YVLaRV52J6",
+    "https://deployaxiom.com/proof/#results"
    ]
   },
   {
-   "id": "f12",
+   "id": "f16",
    "question": "How is a project priced?",
    "answer": "The scope, price, schedule and deliverables of each engagement are set in a written proposal, invoice or agreement. See the terms.",
    "links": [
@@ -96,7 +148,7 @@
    ]
   },
   {
-   "id": "f13",
+   "id": "f17",
    "question": "Can an AI agent read these facts?",
    "answer": "For AI agents: an MCP server at https://axiom-front-door.percyhendrux123.workers.dev/mcp answers from https://deployaxiom.com/facts/, word for word. It can also pass a call request or a question to P. K. Stewart, who answers each one yes or no.",
    "links": [
@@ -105,7 +157,7 @@
    ]
   },
   {
-   "id": "f14",
+   "id": "f18",
    "question": "Where else is Deploy Axiom?",
    "answer": "- LinkedIn: Deploy Axiom\n- Instagram: @deployaxiom\n- LinkedIn, P. K. Stewart\n- YouTube: P. K. Stewart | Axiom\n- GitHub: P. K. Stewart\n- X: @OfficialPercyK\n- Instagram, P. K. Stewart: @officialpercyk",
    "links": [
