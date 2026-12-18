@@ -1,8 +1,8 @@
 {
  "business": "Deploy Axiom",
  "source": "https://deployaxiom.com/facts/",
- "page_sha256": "ca0e593ec137ce60c40ee32e93a12b73dbf01928e8487dc7a54e5c4c5f930b8d",
- "page_bytes": 30383,
+ "page_sha256": "1f2df84a44b6938063a2e140d1ec65c08a2c7f298aabf6ae28b34dd423b42561",
+ "page_bytes": 30440,
  "title": "Deploy Axiom: the facts",
  "summary": "Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated December 17, 2026.",
  "facts": [
@@ -118,7 +118,7 @@
   {
    "id": "f13",
    "question": "Who is the founder?",
-   "answer": "P. K. Stewart, founder of Deploy Axiom, works in forward-deployed engineering: he goes into a business, finds where the work breaks, and ships AI agents that fix it in production, then runs them. Building since spring 2026; Deploy Axiom LLC was formed in October 2026.",
+   "answer": "P. K. (Percy Keith) Stewart, founder of Deploy Axiom, works in forward-deployed engineering: he goes into a business, finds where the work breaks, and ships AI agents that fix it in production, then runs them. Building since spring 2026; Deploy Axiom LLC was formed in October 2026.",
    "links": []
   },
   {
