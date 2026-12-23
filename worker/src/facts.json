@@ -1,10 +1,10 @@
 {
  "business": "Deploy Axiom",
  "source": "https://deployaxiom.com/facts/",
- "page_sha256": "160423b124f0b2f9169a3086631bda679f5ad4b0c8c054943b3ae9e93aa51f2b",
- "page_bytes": 30493,
+ "page_sha256": "6f4f0640d446a5733bfa40fc2323671e5723558131c2164e6a3213a7601b3b5d",
+ "page_bytes": 30593,
  "title": "Deploy Axiom: the facts",
- "summary": "Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated December 17, 2026.",
+ "summary": "Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated December 23, 2026.",
  "facts": [
   {
    "id": "f01",
@@ -64,7 +64,7 @@
   {
    "id": "f09",
    "question": "What has Deploy Axiom built?",
-   "answer": "Client care for a team of insurance agents, live since October 29, 2026: read the field report, including what is not proven yet. Public code for technical reviewers: 16 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus three direct commits (as of Dec 17, 2026); see the plugins. The pull requests merged October 29 to November 26, 2026; the three direct commits added repeat-pause on November 22, 2026, and wet-paint and expect on December 6, 2026. Model work: the Halo verifier, a small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition. Its public model, data and code date from December 9, 2026; our own reported score on 60 held-out examples is macro F1 0.958, and no competition placement is claimed. Deploy Axiom runs its own two companies the same way, with a roster of seventeen AI agents plus the orchestrator behind one front door (as of December 17, 2026; personal and trial seats are not counted).",
+   "answer": "Client care for a team of insurance agents, live since October 29, 2026: read the field report, including what is not proven yet. Public code for technical reviewers: 17 plugins in the official Hermes Agent catalog, from 21 merged pull requests plus three direct commits (as of Dec 20, 2026); see the plugins. The pull requests merged October 29 to December 19, 2026; the three direct commits added repeat-pause on November 22, 2026, and wet-paint and expect on December 6, 2026. Model work: the Halo verifier, a small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition. Its public model, data and code date from December 9, 2026; our own reported score on 60 held-out examples is macro F1 0.958, and no competition placement is claimed. Deploy Axiom runs its own two companies the same way, with a roster of seventeen AI agents plus the orchestrator behind one front door (as of December 17, 2026; personal and trial seats are not counted).",
    "links": [
     "https://deployaxiom.com/field-reports/insurance-client-care/",
     "https://deployaxiom.com/plugins/",
@@ -150,10 +150,11 @@
   {
    "id": "f17",
    "question": "Can an AI agent read these facts?",
-   "answer": "For AI agents: an MCP server at https://axiom-front-door.percyhendrux123.workers.dev/mcp answers from https://deployaxiom.com/facts/, word for word. It can also pass a call request or a question to P. K. Stewart, who answers each one yes or no.",
+   "answer": "For AI agents: an MCP server at https://axiom-front-door.percyhendrux123.workers.dev/mcp answers from https://deployaxiom.com/facts/, word for word. It can also pass a call request or a question to P. K. Stewart, who answers each one yes or no. The server's code is public.",
    "links": [
     "https://axiom-front-door.percyhendrux123.workers.dev/mcp",
-    "https://deployaxiom.com/facts/"
+    "https://deployaxiom.com/facts/",
+    "https://github.com/percyhendrux123-prog/agent-front-door"
    ]
   },
   {
