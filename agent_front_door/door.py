@@ -47,7 +47,10 @@ TOPICS = ("client_care", "missed_calls", "follow_up", "records", "front_door_for
 WINDOWS = ("weekday_morning", "weekday_afternoon", "any")
 NOTE_MAX = 280
 _EMAIL = re.compile(r"^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$")
-_URL = re.compile(r"(https?://\S+|www\.\S+|\b\S+\.(com|net|org|io|ai|co|app|xyz)/\S*)", re.I)
+# Any scheme, www., any name.ending/path, and bare names on the common endings.
+_LINK = re.compile(r"[a-z][a-z0-9+.-]{0,20}://\S+|www\.\S+|(?:[a-z0-9-]{1,63}\.){1,8}[a-z]{2,24}(?::\d+)?/\S*", re.I | re.A)
+_URL = re.compile(_LINK.pattern + r"|(?:[a-z0-9-]{1,63}\.){1,8}(?:com|net|org|io|ai|co|app|xyz|dev|ly|gg|biz|info|link|site|online|shop|top)\b", re.I | re.A)
+TEXT_MAX = 4000  # read no further than this; the note itself is cut to NOTE_MAX
 _CTRL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2066-\u2069]")
 _LABEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._@()/-]{0,63}$")
 
@@ -58,7 +61,7 @@ class Refused(Exception):
 
 def clean_note(text: Any) -> str:
     """Caller free text -> a short, link-free, single-paragraph string. Never shown to a model."""
-    text = _CTRL.sub("", str(text or ""))
+    text = _CTRL.sub("", str(text or "")[:TEXT_MAX])
     text = _URL.sub("[link removed]", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text[:NOTE_MAX]
@@ -76,6 +79,8 @@ def label(value: Any, field: str) -> str:
     v = re.sub(r"\s+", " ", _CTRL.sub("", str(value or ""))).strip()
     if not _LABEL.match(v):
         raise Refused("%s must be 1-64 plain characters (letters, digits, space . _ @ ( ) / -)" % field)
+    if _LINK.search(v):
+        raise Refused("%s can't hold a link" % field)
     return v
 
 
@@ -294,7 +299,7 @@ class FrontDoor:
                 return out(cc.DENY, "rate_limited", "Too many requests from this caller. Try again in an hour.", rec)
 
         # 2. hard floor: by caller words, never openable by any allow-list
-        floor = floor_hit(note, fields.get("question") or "")
+        floor = floor_hit(note, fields.get("question") or "", name, c["acting_for"])
         if floor:
             rec = self._receipt(c, event="ask", ask_type=floor, decision=cc.DENY, reason="always_denied", **base)
             fact = self.facts.get(FLOOR_REPLY.get(floor) or "") if FLOOR_REPLY.get(floor) else None
@@ -316,6 +321,9 @@ class FrontDoor:
 
         # 3. the owner already answered this exact ask
         prior = self.pending.get(ask_id)
+        if prior and self._expired(prior):
+            self.pending.drop(ask_id)
+            prior = None
         if prior:
             return self._resume(c, prior, base, out)
 
@@ -366,8 +374,13 @@ class FrontDoor:
 
     def _resume(self, c, prior, base, out) -> Dict[str, Any]:
         status = prior.get("status")
+        if self._expired(prior):
+            rec = self._receipt(c, event="result", ask_type=prior["action"], decision=cc.DENY, reason="expired", **base)
+            return out(cc.DENY, "expired", "The owner did not answer in time. Ask again if it still matters.", rec)
         if status == "approved":
-            self.pending.set(prior["ask_id"], status="used")
+            if not self._claim(prior["ask_id"]):  # another check collected it first
+                prior = dict(prior, status="used")
+                return self._resume(c, prior, base, out)
             f = prior["fields"]
             rec = self._receipt(c, event="result", ask_type=prior["action"], decision=cc.ALLOW, reason="owner_approved", **base)
             return out(cc.ALLOW, "owner_approved",
@@ -380,6 +393,22 @@ class FrontDoor:
             return out(cc.DENY, "owner_declined", "The owner declined this request.", rec)
         rec = self._receipt(c, event="ask", ask_type=prior["action"], decision=cc.ASK_OWNER, reason="still_waiting", **base)
         return out(cc.ASK_OWNER, "still_waiting", "Still waiting on the owner.", rec)
+
+    def _ttl(self) -> float:
+        return float(self.limits.get("pending_ttl_hours", 72)) * 3600
+
+    def _expired(self, rec: Dict[str, Any]) -> bool:
+        return rec.get("status") == "pending" and self.clock() - float(rec.get("created", 0)) >= self._ttl()
+
+    def _claim(self, ask_id: str) -> bool:
+        """approved -> used, once, under the state file's lock."""
+        def fn(data):
+            rec = (data.get("asks") or {}).get(ask_id)
+            if not rec or rec.get("status") != "approved":
+                return False
+            rec["status"] = "used"
+            return True
+        return self.pending.state.update(fn)
 
     def check(self, request_id: str, caller: Dict[str, str]) -> Dict[str, Any]:
         rid = str(request_id or "").strip().upper()
@@ -411,7 +440,7 @@ class FrontDoor:
     # -- owner side ------------------------------------------------------------------------
     def owner_answer(self, code: str, yes: bool, owner: str = "") -> Dict[str, Any]:
         rec = self.pending.by_code(code)
-        if not rec or rec.get("status") != "pending":
+        if not rec or rec.get("status") != "pending" or self._expired(rec):
             raise Refused("no open request with that code")
         owner = owner or self.business["owner"]
         self.pending.set(rec["ask_id"], status="approved" if yes else "declined", answered=self.clock())

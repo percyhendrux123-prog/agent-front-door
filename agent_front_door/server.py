@@ -31,9 +31,9 @@ refunds, deleting data, sending messages to anyone else, and commitments in the 
 Notes are capped at 280 characters, links are removed, and they are read by the owner, not by a model.
 Every answer carries a receipt (seq, hash, prev) from the door's hash-chained log; keep it.
 Identity: over HTTP you may sign requests with Web Bot Auth (RFC 9421 HTTP Message Signatures, Ed25519,
-keys at https://<your-domain>/.well-known/http-message-signatures-directory). Unsigned callers can read
-and leave a message. A request call needs a signature from a domain that publishes your key: the door
-then records "verified: <domain>". Names typed into tool arguments are always treated as self-reported."""
+keys at https://<your-domain>/.well-known/http-message-signatures-directory). Unsigned callers can do
+everything here; the owner sees them as self reported. With a signature from a domain that publishes your
+key, the door records "verified: <domain>". Names typed into tool arguments are always treated as self-reported."""
 
 
 def build(config: Path | None = None, state_dir: Path | None = None) -> tuple[MCPServer, FrontDoor]:
@@ -42,7 +42,7 @@ def build(config: Path | None = None, state_dir: Path | None = None) -> tuple[MC
     door = FrontDoor(config, state_dir)
     b = door.business
     mcp = MCPServer(name="agent-front-door", title="%s front door for AI agents" % b["name"],
-                    instructions=RULES, version="0.1.0", website_url=b["facts_url"])
+                    instructions=RULES, version="0.1.1", website_url=b["facts_url"])
     read = ToolAnnotations(read_only_hint=True, idempotent_hint=True, open_world_hint=False)
     act = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
 
@@ -75,7 +75,7 @@ def build(config: Path | None = None, state_dir: Path | None = None) -> tuple[MC
                 "verified_domain": ident.domain or None, "what_it_allows": idm.LEVEL_MEANING[ident.level],
                 "card": ident.card or None}
 
-    @mcp.tool(annotations=act, description="Ask for a call with the business on behalf of a person. Goes through the owner's consent rules. Needs a domain-verified signature.")
+    @mcp.tool(annotations=act, description="Ask for a call with the business on behalf of a person. Goes through the owner's consent rules.")
     def request_call(ctx: Context, caller_agent: str, caller_model: str, acting_for: str, contact_email: str,
                      topic: Topic = "other", preferred_window: Window = "any", note: str = "",
                      caller_key: str = "") -> Dict[str, Any]:

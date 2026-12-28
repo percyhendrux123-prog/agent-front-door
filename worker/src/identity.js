@@ -316,6 +316,11 @@ export class Verifier {
     return good;
   }
 
+  remember(url, entry) {
+    if (this.cache.size >= 1000) this.cache.clear(); // made-up addresses can't grow it without end
+    this.cache.set(url, entry);
+  }
+
   async directory(url) {
     const now = this.clock();
     const hit = this.cache.get(url);
@@ -325,10 +330,10 @@ export class Verifier {
     const entry = await this.parseDirectory(res, now, new URL(url).host.toLowerCase());
     if (!entry) {
       if (hit && hit.ok && now - hit.fetched < hit.ttl + this.negativeTtl) return hit;
-      this.cache.set(url, { keys: new Map(), card: {}, fetched: now, ttl: this.negativeTtl, ok: false });
+      this.remember(url, { keys: new Map(), card: {}, fetched: now, ttl: this.negativeTtl, ok: false });
       return null;
     }
-    this.cache.set(url, entry);
+    this.remember(url, entry);
     return entry;
   }
 

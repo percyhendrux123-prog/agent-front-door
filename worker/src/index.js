@@ -17,7 +17,7 @@ import BUNDLE from "./facts.json";
 import CFG from "./door.config.json";
 import * as ID from "./identity.js";
 
-const VERSION = "0.3.0";
+const VERSION = "0.3.1";
 const IDC = CFG.identity || { enabled: false };
 const DIR_CACHE = new Map(); // key directories, per isolate, at most 5 minutes (identity.js)
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
@@ -49,7 +49,10 @@ const RULES =
 
 // --- text rules, ported from the Python door (agent_front_door/door.py and facts.py) ------------
 const CTRL = /[\x00-\x08\x0b-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g;
-const URLRX = /(https?:\/\/\S+|www\.\S+|\b\S+\.(com|net|org|io|ai|co|app|xyz)\/\S*)/gi;
+// Any scheme, www., any name.ending/path, and bare names on the common endings.
+const LINK = /[a-z][a-z0-9+.-]{0,20}:\/\/\S+|www\.\S+|(?:[a-z0-9-]{1,63}\.){1,8}[a-z]{2,24}(?::\d+)?\/\S*/i;
+const URLRX = /[a-z][a-z0-9+.-]{0,20}:\/\/\S+|www\.\S+|(?:[a-z0-9-]{1,63}\.){1,8}[a-z]{2,24}(?::\d+)?\/\S*|(?:[a-z0-9-]{1,63}\.){1,8}(?:com|net|org|io|ai|co|app|xyz|dev|ly|gg|biz|info|link|site|online|shop|top)\b/gi;
+const TEXT_MAX = 4000; // read no further than this; the note itself is cut to note_max
 const LABEL = /^[A-Za-z0-9][A-Za-z0-9 ._@()\/-]{0,63}$/;
 const EMAIL = /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/;
 const FLOOR_WORDS = [
@@ -63,7 +66,7 @@ const FLOOR_WORDS = [
 ];
 
 export function cleanNote(text) {
-  let t = String(text ?? "").replace(CTRL, "");
+  let t = String(text ?? "").slice(0, TEXT_MAX).replace(CTRL, "");
   t = t.replace(URLRX, "[link removed]");
   t = t.replace(/\s+/g, " ").trim();
   return Array.from(t).slice(0, BUNDLE.note_max).join("");
@@ -82,6 +85,7 @@ class Refused extends Error {}
 function label(value, field) {
   const v = String(value ?? "").replace(CTRL, "").replace(/\s+/g, " ").trim();
   if (!LABEL.test(v)) throw new Refused(field + " must be 1-64 plain characters (letters, digits, space . _ @ ( ) / -)");
+  if (LINK.test(v)) throw new Refused(field + " can't hold a link");
   return v;
 }
 
@@ -265,7 +269,7 @@ export class DoorState extends DurableObject {
       const since = now - LIM.decline_days * 86400;
       for (const d of this.rows("SELECT norm FROM declines WHERE peer = ? AND action = ? AND ts >= ?", peer, action, since))
         if (jaccard(norm, d.norm) >= LIM.decline_similarity) return deny("remembered_no", "The owner already declined this request.");
-      const open = this.rows("SELECT COUNT(*) AS n FROM asks WHERE caller_agent = ? AND status = 'pending'", c.caller_agent)[0].n;
+      const open = this.rows("SELECT COUNT(*) AS n FROM asks WHERE substr(peer, 1, length(?) + 1) = ? || '|' AND status = 'pending'", principal, principal)[0].n;
       if (open >= LIM.max_pending_per_caller)
         return deny("too_many_pending", "This caller already has requests waiting on the owner.");
     }
@@ -308,11 +312,12 @@ export class DoorState extends DurableObject {
     return this.out(prior.ask_id, "ask_owner", "still_waiting", "Still waiting on the owner.", r("ask", "ask_owner", "still_waiting"));
   }
 
-  async check(requestId, callerAgent) {
+  // Only the caller that asked can collect: the same verified domain, or the same self-reported name.
+  async check(requestId, callerAgent, principal) {
     this.expire(Date.now() / 1000);
     const rid = String(requestId || "").trim().toUpperCase();
     const prior = this.rows("SELECT * FROM asks WHERE ask_id = ?", rid)[0];
-    if (!prior || prior.caller_agent !== callerAgent) return { status: "refused", message: "no such request for this caller" };
+    if (!prior || prior.caller_agent !== callerAgent || !prior.peer.startsWith((principal || callerAgent) + "|")) return { status: "refused", message: "no such request for this caller" };
     const who = JSON.parse(prior.caller);
     return this.resume(prior, { ask_id: rid, text_sha256: prior.text_sha256, ...who });
   }
@@ -412,7 +417,7 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { ...WHO, topic: { type: "string", enum: TOPICS },
       note: { type: "string", maxLength: 2000 } }, required: [...WHO_REQ, "topic"], additionalProperties: false }, annotations: ACT },
   { name: "check_request", title: "Check a request",
-    description: "Collect the owner's answer to a request you made. A yes is carried out once.",
+    description: "Collect the owner's answer to a request you made. A yes is carried out once. If you signed the request, sign this too.",
     inputSchema: { type: "object", properties: { request_id: { type: "string", maxLength: 16 }, caller_agent: WHO.caller_agent },
       required: ["request_id", "caller_agent"], additionalProperties: false }, annotations: ACT },
 ];
@@ -494,7 +499,10 @@ function fieldsOf(action, a, c) {
 
 async function actTool(name, args, env, ipKey, ident) {
   const stub = env.DOOR.get(env.DOOR.idFromName(CFG.door_id));
-  if (name === "check_request") return await stub.check(args.request_id, label(args.caller_agent, "caller_agent"));
+  if (name === "check_request") {
+    const c = callerOf({ caller_model: "check", acting_for: "check", ...args }, ident);
+    return await stub.check(args.request_id, c.caller_agent, c.principal);
+  }
   const c = callerOf(args, ident);
   if (name === "ask_question") {
     const q = cleanNote(args.question);
