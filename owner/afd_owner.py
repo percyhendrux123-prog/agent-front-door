@@ -75,6 +75,11 @@ def token() -> str:
     return Path(p).read_text().strip()
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):  # a redirect would carry the owner token to another host
+        return None
+
+
 def call(method: str, path: str, body: dict | None = None) -> tuple[int, dict]:
     if not (DOOR.startswith("https://") or DOOR.startswith("http://127.0.0.1:")):
         die("AFD_DOOR_URL must be an https URL")
@@ -82,7 +87,7 @@ def call(method: str, path: str, body: dict | None = None) -> tuple[int, dict]:
     req = urllib.request.Request(DOOR + path, data=data, method=method, headers={
         "authorization": "Bearer " + token(), "content-type": "application/json", "user-agent": UA})
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with urllib.request.build_opener(_NoRedirect).open(req, timeout=20) as r:
             return r.status, json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
         try:

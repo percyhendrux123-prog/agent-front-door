@@ -41,6 +41,12 @@ def say(text=""):
     lines.append(text)
 
 
+def content(result):
+    """The tool's own answer; some MCP versions wrap it in "result"."""
+    sc = result.structured_content or {}
+    return sc.get("result", sc)
+
+
 def block(obj):
     say("```json")
     say(json.dumps(obj, indent=1, ensure_ascii=False))
@@ -66,8 +72,7 @@ async def main():
 
     async def call(c, tool, args, who=None, show=None):
         r = await c.call_tool(tool, args)
-        sc = r.structured_content or {}
-        sc = sc.get("result", sc)
+        sc = content(r)
         shown = {k: sc[k] for k in (show or sc) if k in sc}
         say("**%s** calls `%s`" % ((who or {}).get("caller_agent", "caller"), tool))
         args_shown = {k: v for k, v in args.items() if k != "caller_key"}
@@ -97,8 +102,8 @@ async def main():
 
         say("## 1. Read: facts, word for word from deployaxiom.com/facts/")
         facts = await call(c, "list_facts", {"caller_agent": "gemini-scout"}, GEMINI, show=["business", "source", "page_sha256", "note"])
-        say("(%d facts returned; first two shown)" % len(((await c.call_tool("list_facts", {})).structured_content or {}).get("result", {}).get("facts", [])))
-        allf = ((await c.call_tool("list_facts", {})).structured_content or {})["result"]["facts"]
+        say("(%d facts returned; first two shown)" % len(content(await c.call_tool("list_facts", {})).get("facts", [])))
+        allf = content(await c.call_tool("list_facts", {}))["facts"]
         block(allf[:2])
         await call(c, "lookup_fact", {"question": "Where does my data live?"}, GEMINI)
         await call(c, "ask_question", dict(GPT, question="How much does it cost?", contact_email="sam@example.com"), GPT,
