@@ -1,10 +1,10 @@
 {
  "business": "Deploy Axiom",
  "source": "https://deployaxiom.com/facts/",
- "page_sha256": "a57dd4b0ed6f534cda1c17909ba21906acfab1307c76012e1c709d671a65f556",
- "page_bytes": 31108,
+ "page_sha256": "8d93d7514e619b396a24657ba296f69cc88e428076e492b3dc6a98929fb86a8e",
+ "page_bytes": 31102,
  "title": "Deploy Axiom: the facts",
- "summary": "Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated December 28, 2026.",
+ "summary": "Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated January 1, 2027.",
  "facts": [
   {
    "id": "f01",
@@ -64,7 +64,7 @@
   {
    "id": "f09",
    "question": "What has Deploy Axiom built?",
-   "answer": "Client care for a team of insurance agents, live since October 29, 2026: read the field report, including what is not proven yet. Public code for technical reviewers: 17 plugins in the official Hermes Agent catalog, from 23 merged pull requests plus three direct commits (as of Dec 28, 2026); see the plugins. The pull requests merged October 29 to December 28, 2026; the three direct commits added repeat-pause on November 22, 2026, and wet-paint and expect on December 6, 2026. Model work: the Halo verifier, a small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition. Its public model, data and code date from December 9, 2026; our own reported score on 60 held-out examples is macro F1 0.958, and no competition placement is claimed. Deploy Axiom runs its own two companies the same way, with a roster of seventeen AI agents plus the orchestrator behind one front door (as of December 17, 2026; personal and trial seats are not counted).",
+   "answer": "Client care for a team of insurance agents, live since October 29, 2026: read the field report, including what is not proven yet. Public code for technical reviewers: 17 plugins in the official Hermes Agent catalog, from 23 merged pull requests plus three direct commits (as of Dec 28, 2026); see the plugins. The pull requests merged October 29 to December 28, 2026; the three direct commits added repeat-pause on November 22, 2026, and wet-paint and expect on December 6, 2026. Model work: the Halo verifier, a small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition. Its public model, data and code date from December 9, 2026; our own reported score on 60 held-out examples is macro F1 0.958, and no competition placement is claimed. Deploy Axiom runs its own two companies the same way, with a roster of fifteen AI agents plus the orchestrator behind one front door (as of January 1, 2027; personal and trial seats are not counted).",
    "links": [
     "https://deployaxiom.com/field-reports/insurance-client-care/",
     "https://deployaxiom.com/plugins/",
